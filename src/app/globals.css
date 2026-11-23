@@ -1,26 +1,53 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Paleta base papel y tinta */
+  --color-paper: #FAF8F2;
+  --color-paper-warm: #F4EFE4;
+  --color-ink: #3A3D32;
+  --color-ink-muted: #626658;
+
+  /* Verdes Comarca / Oliva */
+  --color-olive: #586E26;
+  --color-olive-dark: #3F501A;
+  --color-olive-envelope: #4E6128;
+  --color-olive-flap: #435421;
+
+  /* Tonos acuarela florales de la invitación */
+  --color-lavender: #9B8BB4;
+  --color-pastel-blue: #8FAADC;
+  --color-warm-yellow: #E5C158;
+
+  /* Dorado metálico sello de lacre */
+  --color-gold: #C5A059;
+  --color-gold-light: #E2C685;
+  --color-gold-dark: #8C6D2E;
+
+  /* Tipografías */
+  --font-serif: var(--font-serif), Georgia, serif;
+  --font-script: var(--font-script), cursive;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    font-family: var(--font-serif);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    /* Textura sutil de grano de papel artesanal mediante gradiente radial */
+    background-image: radial-gradient(rgba(88, 110, 38, 0.04) 1px, transparent 0);
+    background-size: 24px 24px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Utilidades de soporte 3D para la animación del sobre */
+.perspective-1000 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
 }
