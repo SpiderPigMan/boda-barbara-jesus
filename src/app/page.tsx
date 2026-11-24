@@ -3,11 +3,16 @@
 import React, { useState } from 'react';
 import { EnvelopeOverlay } from '@/components/envelope/EnvelopeOverlay';
 import { AudioToggle } from '@/components/ui/AudioToggle';
+import { HeroSection } from '@/components/sections/HeroSection';
+import { EventDetailsSection } from '@/components/sections/EventDetailsSection';
+import { LocationSection } from '@/components/sections/LocationSection';
+import { WedShootsSection } from '@/components/sections/WedShootsSection';
 import { useAudioController } from '@/hooks/useAudioController';
 import { ASSETS_MANIFEST } from '@/config/assets.manifest';
 
 export default function HomePage() {
   const [isEnvelopeOpen, setIsEnvelopeOpen] = useState(false);
+  const [isRsvpOpen, setIsRsvpOpen] = useState(false);
 
   const { isPlaying, hasInteracted, playWithFade, togglePlay } = useAudioController({
     src: ASSETS_MANIFEST.audio.welcomeSong,
@@ -15,7 +20,7 @@ export default function HomePage() {
 
   return (
     <main className="relative min-h-dvh overflow-x-hidden">
-      {/* Capa de apertura interactiva (Sobre verde oliva + Sello de lacre) */}
+      {/* Pantalla inicial del sobre verde oliva con sello de lacre */}
       <EnvelopeOverlay
         onOpenStart={() => {
           void playWithFade();
@@ -25,7 +30,7 @@ export default function HomePage() {
         }}
       />
 
-      {/* Botón flotante para pausar/reanudar la música tras abrir el sobre */}
+      {/* Botón flotante para pausar/reanudar la canción */}
       <AudioToggle
         isPlaying={isPlaying}
         isVisible={isEnvelopeOpen || hasInteracted}
@@ -35,30 +40,38 @@ export default function HomePage() {
         }}
       />
 
-      {/* Vista previa temporal del contenido interior (se reemplazará en la Fase 3) */}
-      <div className="mx-auto flex min-h-dvh max-w-2xl flex-col items-center justify-center px-6 py-16 text-center">
-        <p className="max-w-md text-lg italic leading-relaxed text-ink-muted">
-          &ldquo;Como los grandes caminos que cruzan la Tierra Media, nuestros pasos se han
-          unido en un solo sendero. Nos encantaría que nos acompañes en el inicio de esta
-          gran aventura.&rdquo;
-        </p>
+      {/* Contenido completo de la invitación */}
+      <article className="mx-auto w-full">
+        <HeroSection />
+        <EventDetailsSection onOpenRsvp={() => setIsRsvpOpen(true)} />
+        <LocationSection />
+        <WedShootsSection />
+      </article>
 
-        <h1 className="mt-8 font-script text-6xl sm:text-7xl text-olive">
-          Bárbara <span className="text-4xl text-lavender">&amp;</span> Jesús
-        </h1>
-
-        <div className="mt-8 flex items-center gap-6 text-xl font-medium tracking-wide text-ink">
-          <span>Sábado</span>
-          <span className="border-x border-olive/30 px-6 text-2xl font-semibold text-olive-dark">
-            06 Marzo
-          </span>
-          <span>13:00 H</span>
+      {/* Placeholder temporal para validar apertura del modal RSVP antes de Fase 4 */}
+      {isRsvpOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-40 flex items-center justify-center bg-ink/50 p-4 backdrop-blur-xs"
+        >
+          <div className="w-full max-w-md rounded-2xl border border-gold/50 bg-paper p-6 text-center shadow-xl">
+            <h3 className="font-serif text-2xl font-semibold text-olive-dark">
+              Confirmación de Asistencia
+            </h3>
+            <p className="mt-2 text-sm text-ink-muted">
+              El buscador de invitados y el envío por correo se implementarán en la Fase 4.
+            </p>
+            <button
+              type="button"
+              onClick={() => setIsRsvpOpen(false)}
+              className="mt-5 rounded-full bg-olive px-5 py-2 text-sm font-medium text-paper hover:bg-olive-dark cursor-pointer"
+            >
+              Cerrar vista previa
+            </button>
+          </div>
         </div>
-
-        <p className="mt-10 text-xs uppercase tracking-[0.2em] text-ink-muted">
-          [Vista previa Fase 2 — Listo para construir las secciones en Fase 3]
-        </p>
-      </div>
+      )}
     </main>
   );
 }
