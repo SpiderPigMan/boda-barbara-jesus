@@ -24,6 +24,8 @@ export const ASSETS_MANIFEST: AssetsManifest = {
   images: {
     coupleHero: '/assets/images/couple-placeholder.jpg',
     venuePhoto: '/assets/images/finca-acadi-placeholder.jpg',
+    floralTopBorder: '/assets/images/flores-arriba.jpeg',
+    floralBottomBorder: '/assets/images/flores-abajo.jpeg',
   },
   links: {
     googleMapsVenue:

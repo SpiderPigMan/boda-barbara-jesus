@@ -31,6 +31,9 @@ export const HeroSection: React.FC = () => {
               fallbackLabel="Foto de Bárbara & Jesús"
               fallbackHint="Coloca vuestra foto en public/assets/images/couple-placeholder.jpg"
               aspectClassName="aspect-[4/5]"
+              objectPosition="95% 35%"
+              imgClassName="contrast-[0.60] brightness-[0.85] saturate-[0.9]"
+
             />
           </div>
         </div>

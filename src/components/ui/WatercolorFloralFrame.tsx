@@ -1,22 +1,55 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { ASSETS_MANIFEST } from '@/config/assets.manifest';
 
 interface WatercolorFloralFrameProps {
   position: 'top' | 'bottom';
   className?: string;
 }
 
-/**
- * Ornamento floral vectorial con efecto acuarela que replica la composición
- * cromática de la invitación física (lavanda, azul pastel, amarillo suave y hojas oliva).
- */
 export const WatercolorFloralFrame: React.FC<WatercolorFloralFrameProps> = ({
   position,
   className = '',
 }) => {
+  const [imgError, setImgError] = useState(false);
   const isBottom = position === 'bottom';
 
+  const imageSrc = isBottom
+    ? ASSETS_MANIFEST.images.floralTopBorder
+    : ASSETS_MANIFEST.images.floralBottomBorder;
+
+  // Verificamos si el recurso existe para activar el fallback SVG si falla la carga
+  useEffect(() => {
+    if (!imageSrc) {
+      setImgError(true);
+      return;
+    }
+
+    setImgError(false);
+    const probe = new Image();
+    probe.onerror = () => setImgError(true);
+    probe.src = imageSrc;
+  }, [imageSrc]);
+
+  if (!imgError && imageSrc) {
+    return (
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none select-none overflow-hidden w-full h-28 sm:h-36 md:h-44 ${
+          isBottom ? 'mt-auto' : ''
+        } ${className}`}
+        style={{
+          backgroundImage: `url("${imageSrc}")`,
+          backgroundRepeat: 'repeat-x',
+          backgroundPosition: isBottom ? 'center calc(100% + 14px)' : 'center -8px',
+          backgroundSize: 'auto 100%',
+        }}
+      />
+    );
+  }
+
+  // Fallback SVG vectorial si aún no existen los archivos PNG en public/assets/
   return (
     <div
       aria-hidden="true"
@@ -30,7 +63,6 @@ export const WatercolorFloralFrame: React.FC<WatercolorFloralFrameProps> = ({
         className="w-full h-28 sm:h-36 md:h-44 opacity-90"
       >
         <defs>
-          {/* Filtro sutil para suavizar bordes simulando pigmento de acuarela */}
           <filter id="watercolorBlur" x="-10%" y="-10%" width="120%" height="120%">
             <feGaussianBlur in="SourceGraphic" stdDeviation="1.5" />
           </filter>
@@ -54,7 +86,6 @@ export const WatercolorFloralFrame: React.FC<WatercolorFloralFrameProps> = ({
           </radialGradient>
         </defs>
 
-        {/* Manchas de pigmento acuarela de fondo */}
         <g filter="url(#watercolorBlur)">
           <circle cx="95" cy="35" r="52" fill="url(#blueWash)" />
           <circle cx="215" cy="24" r="44" fill="url(#yellowWash)" />
@@ -65,7 +96,6 @@ export const WatercolorFloralFrame: React.FC<WatercolorFloralFrameProps> = ({
           <circle cx="755" cy="110" r="45" fill="url(#lavenderWash)" />
         </g>
 
-        {/* Tallos y ramas de olivo / eucalipto */}
         <g fill="none" stroke="#586E26" strokeLinecap="round" opacity="0.65">
           <path d="M10,135 Q55,75 145,25" strokeWidth="1.8" />
           <path d="M790,145 Q735,80 635,28" strokeWidth="1.8" />
@@ -73,7 +103,6 @@ export const WatercolorFloralFrame: React.FC<WatercolorFloralFrameProps> = ({
           <path d="M610,8 Q515,42 435,14" strokeWidth="1.4" />
         </g>
 
-        {/* Hojas estilizadas en tonos verde oliva y salvia */}
         <g fill="#586E26" opacity="0.55">
           <ellipse cx="42" cy="92" rx="14" ry="6" transform="rotate(-38 42 92)" />
           <ellipse cx="75" cy="64" rx="15" ry="6" transform="rotate(-25 75 64)" />
@@ -88,21 +117,17 @@ export const WatercolorFloralFrame: React.FC<WatercolorFloralFrameProps> = ({
           <ellipse cx="485" cy="22" rx="13" ry="5" transform="rotate(12 485 22)" />
         </g>
 
-        {/* Pétalos florales delicados (Lavanda y Azul pastel) */}
         <g opacity="0.75">
-          {/* Flor izquierda azul */}
           <circle cx="95" cy="32" r="8" fill="#8FAADC" />
           <circle cx="107" cy="38" r="7" fill="#9BB3E2" />
           <circle cx="88" cy="44" r="7" fill="#7D9AD1" />
           <circle cx="97" cy="38" r="3" fill="#E5C158" />
 
-          {/* Flor derecha lavanda */}
           <circle cx="685" cy="52" r="8" fill="#9B8BB4" />
           <circle cx="697" cy="58" r="7" fill="#B1A2C7" />
           <circle cx="679" cy="64" r="7" fill="#8978A3" />
           <circle cx="688" cy="58" r="3" fill="#E5C158" />
 
-          {/* Ramillete amarillo mimosa izquierda */}
           <circle cx="48" cy="88" r="4.5" fill="#E5C158" />
           <circle cx="57" cy="82" r="4" fill="#EBD07A" />
           <circle cx="42" cy="98" r="4" fill="#D9B143" />

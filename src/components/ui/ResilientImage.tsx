@@ -10,6 +10,8 @@ interface ResilientImageProps {
   fallbackHint?: string;
   className?: string;
   aspectClassName?: string;
+  objectPosition?: string;
+  imgClassName?: string;
 }
 
 /**
@@ -23,6 +25,8 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
   fallbackHint,
   className = '',
   aspectClassName = 'aspect-[4/3]',
+  objectPosition = '50% 50%',
+  imgClassName = '',
 }) => {
   const [hasError, setHasError] = useState(false);
 
@@ -54,7 +58,8 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
         alt={alt}
         loading="lazy"
         onError={() => setHasError(true)}
-        className="h-full w-full object-cover"
+        style={{ objectPosition }}
+        className={`h-full w-full object-cover ${imgClassName}`}
       />
     </div>
   );
