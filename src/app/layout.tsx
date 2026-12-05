@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Cormorant_Garamond, Great_Vibes } from 'next/font/google';
 import './globals.css';
 
@@ -6,21 +6,49 @@ const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
   style: ['normal', 'italic'],
-  variable: '--font-serif',
+  variable: '--font-cormorant',
   display: 'swap',
 });
 
 const greatVibes = Great_Vibes({
   subsets: ['latin'],
   weight: ['400'],
-  variable: '--font-script',
+  variable: '--font-great-vibes',
   display: 'swap',
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+
+export const viewport: Viewport = {
+  themeColor: '#586E26',
+  width: 'device-width',
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
-  title: 'Bárbara & Jesús — 06 de Marzo',
+  metadataBase: new URL(siteUrl),
+  title: 'Bárbara & Jesús · Nuestra Boda (06 de Marzo)',
   description:
-    'Como los grandes caminos que cruzan la Tierra Media, nuestros pasos se han unido en un solo sendero. Acompáñanos en el inicio de esta gran aventura.',
+    'Como los grandes caminos que cruzan la Tierra Media, nuestros pasos se han unido en un solo sendero. Acompáñanos el 06 de Marzo en Finca Jardín de Acadi.',
+  openGraph: {
+    type: 'website',
+    locale: 'es_ES',
+    url: siteUrl,
+    siteName: 'Boda Bárbara & Jesús',
+    title: 'Bárbara & Jesús · ¡Nos casamos!',
+    description:
+      'Sábado 06 de Marzo a las 13:00 H en Finca Jardín de Acadi (Cubas de la Sagra, Madrid). Pulsa para abrir tu invitación y confirmar asistencia.',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Bárbara & Jesús · ¡Nos casamos!',
+    description:
+      'Sábado 06 de Marzo · 13:00 H · Finca Jardín de Acadi, Madrid.',
+  },
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default function RootLayout({
@@ -30,7 +58,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className={`${cormorant.variable} ${greatVibes.variable}`}>
-      <body className="bg-paper text-ink antialiased selection:bg-olive/20 selection:text-olive-dark">
+      <body className="min-h-dvh bg-paper text-ink font-serif antialiased selection:bg-olive/20 selection:text-olive-dark">
         {children}
       </body>
     </html>

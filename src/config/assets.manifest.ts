@@ -13,6 +13,9 @@ export interface AssetsManifest {
     googleMapsVenue: string;
     wedShootsAlbum: string;
   };
+  rsvp: {
+    deadlineText: string;
+  };
 }
 
 export const ASSETS_MANIFEST: AssetsManifest = {
@@ -32,5 +35,8 @@ export const ASSETS_MANIFEST: AssetsManifest = {
       'https://www.google.com/maps/search/?api=1&query=Finca+Jardin+de+Acadi+Camino+de+Batres+7+Cubas+de+la+Sagra+Madrid',
     wedShootsAlbum:
       process.env.NEXT_PUBLIC_WEDSHOOTS_URL || 'https://www.wedshoots.com/es',
+  },
+  rsvp: {
+    deadlineText: 'Se ruega confirmar antes del 30 de enero',
   },
 };

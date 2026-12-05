@@ -95,7 +95,7 @@ export const WedShootsSection: React.FC = () => {
               className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted hover:text-olive-dark transition-colors cursor-pointer"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Descargar QR para imprimir</span>
+              <span>Escanea el QR para descargar la app de WebShoots</span>
             </button>
           </div>
 
@@ -107,7 +107,7 @@ export const WedShootsSection: React.FC = () => {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full border-2 border-olive bg-transparent px-6 py-3 text-base font-medium text-olive-dark transition-all hover:bg-olive hover:text-paper focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
-              <span>Abrir álbum en WedShoots</span>
+              <span>Accede a nuestro álbum desde el móvil</span>
               <ExternalLink className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>

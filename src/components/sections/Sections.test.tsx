@@ -44,11 +44,11 @@ describe('Invitation Main Sections', () => {
   it('renders WedShoots album link, QR code SVG, and download button', () => {
     const { container } = render(<WedShootsSection />);
 
-    const albumLink = screen.getByRole('link', { name: /abrir álbum en wedshoots/i });
+    const albumLink = screen.getByRole('link', { name: /Accede a nuestro álbum desde el móvil/i });
     expect(albumLink).toHaveAttribute('target', '_blank');
 
     expect(
-      screen.getByRole('button', { name: /descargar qr para imprimir/i })
+      screen.getByRole('button', { name: /Escanea el QR para descargar la app de WebShoots/i })
     ).toBeInTheDocument();
 
     // Verifica que QRCodeSVG ha renderizado el elemento vectorial

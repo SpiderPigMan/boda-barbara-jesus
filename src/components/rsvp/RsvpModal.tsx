@@ -12,6 +12,7 @@ import {
   Edit3,
 } from 'lucide-react';
 import { GuestRecord, MenuType } from '@/core/rsvp/types';
+import { ASSETS_MANIFEST } from '@/config/assets.manifest';
 
 interface RsvpModalProps {
   isOpen: boolean;
@@ -185,6 +186,9 @@ export const RsvpModal: React.FC<RsvpModalProps> = ({ isOpen, onClose }) => {
           <p className="mt-1 text-sm text-ink-muted">
             Bárbara &amp; Jesús · 06 de Marzo
           </p>
+          <p className="mt-2 inline-block rounded-full bg-gold/15 px-4 py-1 text-sm font-bold text-olive-dark underline decoration-gold decoration-1 underline-offset-4">
+            {ASSETS_MANIFEST.rsvp.deadlineText}
+          </p>
         </div>
 
         {/* ALERTA DE ERROR */}
@@ -327,7 +331,7 @@ export const RsvpModal: React.FC<RsvpModalProps> = ({ isOpen, onClose }) => {
               </p>
               <p>
                 <span className="font-semibold text-olive-dark">Menú:</span>{' '}
-                {selectedGuest.menu === 'niño' ? 'Menú Niño' : 'Menú Adulto'}
+                {selectedGuest.menu === 'niño' ? 'Niño' : 'Adulto'}
               </p>
               <p>
                 <span className="font-semibold text-olive-dark">Alergias / Intolerancias:</span>{' '}

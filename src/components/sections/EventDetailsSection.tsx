@@ -3,6 +3,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { CalendarCheck2 } from 'lucide-react';
+import { ASSETS_MANIFEST } from '@/config/assets.manifest';
 
 interface EventDetailsSectionProps {
   onOpenRsvp: () => void;
@@ -87,8 +88,8 @@ export const EventDetailsSection: React.FC<EventDetailsSectionProps> = ({
             <CalendarCheck2 className="h-5 w-5 text-gold-light" aria-hidden="true" />
             <span>Confirmar asistencia</span>
           </button>
-          <p className="mt-2.5 text-xs text-ink-muted">
-            Por favor, confírmanos tu asistencia e indícanos si tienes alguna alergia o intolerancia
+          <p className="mt-4 text-sm sm:text-base font-bold text-olive-dark underline decoration-gold decoration-1 underline-offset-4">
+            {ASSETS_MANIFEST.rsvp.deadlineText}
           </p>
         </div>
       </motion.div>

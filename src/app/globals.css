@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-@theme {
+@theme inline {
   /* Paleta base papel y tinta */
   --color-paper: #FAF8F2;
   --color-paper-warm: #F4EFE4;
@@ -24,8 +24,8 @@
   --color-gold-dark: #8C6D2E;
 
   /* Tipografías */
-  --font-serif: var(--font-serif), Georgia, serif;
-  --font-script: var(--font-script), cursive;
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-script: var(--font-great-vibes), cursive;
 }
 
 @layer base {

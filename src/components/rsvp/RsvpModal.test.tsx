@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { RsvpModal } from './RsvpModal';
+import { ASSETS_MANIFEST } from '@/config/assets.manifest';
 
 describe('RsvpModal Component', () => {
   beforeEach(() => {
@@ -67,5 +68,6 @@ describe('RsvpModal Component', () => {
     expect(menuSelect.value).toBe('niño');
     expect(alergiasInput.value).toBe('Intolerancia a la lactosa');
     expect(comentariosInput.value).toBe('Llegaremos a las 12:45');
+    expect(screen.getByText(ASSETS_MANIFEST.rsvp.deadlineText)).toBeInTheDocument();
   });
 });
