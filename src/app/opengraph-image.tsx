@@ -5,7 +5,7 @@ export const size = {
   width: 1200,
   height: 630,
 };
-export const contentType = 'image/png';
+export const contentType = 'image/jpeg';
 
 export default function OpenGraphImage() {
   return new ImageResponse(
@@ -36,7 +36,6 @@ export default function OpenGraphImage() {
             borderRadius: '24px',
             backgroundColor: '#F4EFE4',
             padding: '40px',
-            position: 'relative',
           }}
         >
           {/* Emblema superior verde oliva */}

@@ -17,7 +17,11 @@ const greatVibes = Great_Vibes({
   display: 'swap',
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : 'https://boda-barbara-jesus.vercel.app');
 
 export const viewport: Viewport = {
   themeColor: '#586E26',
@@ -38,12 +42,21 @@ export const metadata: Metadata = {
     title: 'Bárbara & Jesús · ¡Nos casamos!',
     description:
       'Sábado 06 de Marzo a las 13:00 H en Finca Jardín de Acadi (Cubas de la Sagra, Madrid). Pulsa para abrir tu invitación y confirmar asistencia.',
+    images: [
+      {
+        url: `${siteUrl}/opengraph-image`,
+        width: 1200,
+        height: 630,
+        alt: 'Bárbara & Jesús — 06 de Marzo · Finca Jardín de Acadi',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Bárbara & Jesús · ¡Nos casamos!',
     description:
       'Sábado 06 de Marzo · 13:00 H · Finca Jardín de Acadi, Madrid.',
+    images: [`${siteUrl}/opengraph-image`],
   },
   robots: {
     index: false,
