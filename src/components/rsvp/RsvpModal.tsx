@@ -43,7 +43,7 @@ export const RsvpModal: React.FC<RsvpModalProps> = ({ isOpen, onClose }) => {
 
   if (!isOpen) return null;
 
-  const isNombreValid = nombreQuery.trim().length >= 4;
+  const isNombreValid = nombreQuery.trim().length >= 3;
 
   const isGuestAlreadyConfirmed = (guest: GuestRecord): boolean => {
     const status = (guest.asistencia || '').trim().toUpperCase();
@@ -69,7 +69,7 @@ export const RsvpModal: React.FC<RsvpModalProps> = ({ isOpen, onClose }) => {
   const handleSearch = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!isNombreValid) {
-      setErrorMsg('Por favor, introduce al menos 4 letras de tu nombre.');
+      setErrorMsg('Por favor, introduce al menos 3 letras de tu nombre.');
       return;
     }
 
@@ -212,7 +212,7 @@ export const RsvpModal: React.FC<RsvpModalProps> = ({ isOpen, onClose }) => {
                     htmlFor="search-nombre"
                     className="block text-xs font-semibold uppercase tracking-wider text-olive-dark mb-1"
                   >
-                    Nombre * (mín. 4 letras)
+                    Nombre * (mín. 3 letras)
                   </label>
                   <input
                     id="search-nombre"
