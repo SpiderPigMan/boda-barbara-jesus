@@ -4,7 +4,7 @@ export const guestSearchSchema = z.object({
   nombre: z
     .string()
     .trim()
-    .min(4, 'Introduce al menos 4 caracteres del nombre para buscar'),
+    .min(3, 'Introduce al menos 3 caracteres del nombre para buscar'),
   apellidos: z.string().trim().optional().default(''),
 });
 
